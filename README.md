@@ -1,4 +1,4 @@
-# Python CV and Cover Letter Generator
+# CV and Cover Letter Generator
 
 A set of Python scripts to automatically generate modern and sleek Word (DOCX) resumes and cover letters. This project uses `python-docx` to programmatically build perfectly formatted, styled templates.
 
@@ -28,7 +28,7 @@ python generate_letter.py
 ```
 
 ## Customization
-Simply open the `generate_*.py` files and edit the constants and function calls with your own details, employment history, and education.
+We use a central data storage file called `cv_data.json`. The data logic has been externalized. Open `cv_data.json` to insert your name, jobs, skills, and cover letter text. The Python scripts will automatically read from this JSON to generate your formatted docx files. This also sets the stage for future upgrades like parsing an existing PDF CV into the `cv_data.json` format.
 
 ## License
 MIT License
