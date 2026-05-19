@@ -7,6 +7,7 @@ from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.oxml.ns import nsdecls
 from docx.oxml import parse_xml
 import os
+import json
 
 # ── Color palette (matching French versions) ──
 DARK = RGBColor(0x1A, 0x1A, 0x2E)
@@ -129,6 +130,11 @@ def init_doc_styles(doc):
 # ══════════════════════════════════════════════════════════════
 
 def create_cv_english():
+    with open("cv_data.json", "r", encoding="utf-8") as f:
+        cv_data = json.load(f)
+    personal = cv_data["personal"]
+    en = cv_data["en"]
+
     doc = Document()
     set_narrow_margins(doc)
     init_doc_styles(doc)
@@ -136,21 +142,21 @@ def create_cv_english():
     # ── Header ──
     p_name = doc.add_paragraph(); p_name.alignment = WD_ALIGN_PARAGRAPH.CENTER
     rps(p_name, before=0, after=0)
-    run_name = p_name.add_run("JANE DOE")
+    run_name = p_name.add_run(personal["name_caps"])
     run_name.bold = True; run_name.font.size = Pt(26); run_name.font.color.rgb = DARK; run_name.font.name = "Calibri"
     rPr = run_name._r.get_or_add_rPr()
     rPr.append(parse_xml(f'<w:spacing {nsdecls("w")} w:val="120"/>'))
 
     # Headline
-    add_body(doc, "Director of Residential Real Estate Projects",
+    add_body(doc, en["title_main"],
              bold=True, color=ACCENT, size=12, alignment=WD_ALIGN_PARAGRAPH.CENTER,
              space_before=6, space_after=0)
-    add_body(doc, "Multi-Residential Portfolio Management  ·  Delivery & Operational Performance",
+    add_body(doc, en["title_sub"],
              color=LIGHT_ACCENT, size=10, alignment=WD_ALIGN_PARAGRAPH.CENTER,
              space_before=0, space_after=4)
 
     # Contact
-    add_body(doc, "Laval, QC, Canada   ·   555-123-4567   ·   jane.doe@example.com",
+    add_body(doc, f"{personal['location']}   ·   {personal['phone']}   ·   {personal['email']}",
              color=TEXT_MED, size=9, alignment=WD_ALIGN_PARAGRAPH.CENTER,
              space_before=0, space_after=2)
 
@@ -325,7 +331,7 @@ def create_letter_english():
     rPr = run._r.get_or_add_rPr()
     rPr.append(parse_xml(f'<w:spacing {nsdecls("w")} w:val="80"/>'))
 
-    add_text(doc, "Director of Residential Real Estate Projects",
+    add_text(doc, en["title_main"],
              bold=False, color=ACCENT, size=11, before=2, after=0)
     add_text(doc, "Laval, QC, Canada  ·  555-123-4567  ·  jane.doe@example.com",
              color=TEXT_MED, size=9, before=2, after=2)

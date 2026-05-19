@@ -7,6 +7,7 @@ from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.oxml.ns import qn, nsdecls
 from docx.oxml import parse_xml
 import os
+import json
 
 # ── Color palette ──────────────────────────────────────────────
 DARK = RGBColor(0x1A, 0x1A, 0x2E)       # Deep navy-black
@@ -224,6 +225,11 @@ def build_skills_table(doc, skills_data):
 # ══════════════════════════════════════════════════════════════
 
 def create_v1():
+    with open("cv_data.json", "r", encoding="utf-8") as f:
+        cv_data = json.load(f)
+    personal = cv_data["personal"]
+    fr = cv_data["fr"]
+
     doc = Document()
     set_narrow_margins(doc)
 
@@ -245,7 +251,7 @@ def create_v1():
     p_name = doc.add_paragraph()
     p_name.alignment = WD_ALIGN_PARAGRAPH.CENTER
     remove_paragraph_spacing(p_name, before=0, after=0)
-    run_name = p_name.add_run("JANE DOE")
+    run_name = p_name.add_run(personal["name_caps"])
     run_name.bold = True
     run_name.font.size = Pt(24)
     run_name.font.color.rgb = DARK
@@ -257,13 +263,13 @@ def create_v1():
 
     # ── Headline ──
     add_body(doc,
-             "Gestionnaire de projets immobiliers  |  Coordonnatrice livraison résidentielle",
+             fr["title"],
              color=ACCENT, size=11, alignment=WD_ALIGN_PARAGRAPH.CENTER,
              space_before=4, space_after=4)
 
     # ── Contact line ──
     add_body(doc,
-             "Laval, Québec   ·   555-123-4567   ·   jane.doe@example.com",
+             f"{personal['location']}   ·   {personal['phone']}   ·   {personal['email']}",
              color=TEXT_MED, size=9, alignment=WD_ALIGN_PARAGRAPH.CENTER,
              space_before=0, space_after=2)
 
@@ -442,7 +448,7 @@ def create_v2():
     p_name = doc.add_paragraph()
     p_name.alignment = WD_ALIGN_PARAGRAPH.CENTER
     remove_paragraph_spacing(p_name, before=0, after=0)
-    run_name = p_name.add_run("JANE DOE")
+    run_name = p_name.add_run(personal["name_caps"])
     run_name.bold = True
     run_name.font.size = Pt(26)
     run_name.font.color.rgb = DARK
@@ -463,7 +469,7 @@ def create_v2():
 
     # ── Contact ──
     add_body(doc,
-             "Laval, Québec   ·   555-123-4567   ·   jane.doe@example.com",
+             f"{personal['location']}   ·   {personal['phone']}   ·   {personal['email']}",
              color=TEXT_MED, size=9, alignment=WD_ALIGN_PARAGRAPH.CENTER,
              space_before=0, space_after=2)
 

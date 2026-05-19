@@ -6,6 +6,7 @@ from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml.ns import nsdecls
 from docx.oxml import parse_xml
 import os
+import json
 
 # ── Color palette (matching CV) ──
 DARK = RGBColor(0x1A, 0x1A, 0x2E)
@@ -57,6 +58,11 @@ def add_text(doc, text, bold=False, color=TEXT_DARK, size=10.5, italic=False,
 
 
 def build_letter():
+    with open("cv_data.json", "r", encoding="utf-8") as f:
+        cv_data = json.load(f)
+    personal = cv_data["personal"]
+    letter = cv_data["cover_letter"]
+
     doc = Document()
     set_margins(doc)
 
@@ -74,7 +80,7 @@ def build_letter():
     p = doc.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.LEFT
     sp(p, before=0, after=0)
-    run = p.add_run("JANE DOE")
+    run = p.add_run(personal["name_caps"])
     run.bold = True
     run.font.size = Pt(20)
     run.font.color.rgb = DARK
@@ -90,7 +96,7 @@ def build_letter():
 
     # Contact
     add_text(doc,
-             "Laval, Québec  ·  555-123-4567  ·  jane.doe@example.com",
+             f"{personal['location']}  ·  {personal['phone']}  ·  {personal['email']}",
              color=TEXT_MED, size=9, before=2, after=2)
 
     add_line(doc)
@@ -209,13 +215,13 @@ def build_letter():
     # Signature block
     p_sig = doc.add_paragraph()
     sp(p_sig, before=0, after=0)
-    run_sig = p_sig.add_run("Jane Doe")
+    run_sig = p_sig.add_run(personal["name"])
     run_sig.bold = True
     run_sig.font.size = Pt(12)
     run_sig.font.color.rgb = DARK
     run_sig.font.name = "Calibri"
 
-    add_text(doc, "555-123-4567  ·  jane.doe@example.com",
+    add_text(doc, f"{personal['phone']}  ·  {personal['email']}",
              color=TEXT_MED, size=9, before=2, after=0)
 
     return doc

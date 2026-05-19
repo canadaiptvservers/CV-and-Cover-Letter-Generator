@@ -1,0 +1,29 @@
+{
+  "personal": {
+    "name": "Jane Doe",
+    "name_caps": "JANE DOE",
+    "phone": "555-123-4567",
+    "email": "jane.doe@example.com",
+    "location": "Laval, QC, Canada"
+  },
+  "fr": {
+    "title": "Gestionnaire de projets immobiliers  |  Coordonnatrice livraison résidentielle",
+    "summary": "Gestionnaire de projets immobiliers cumulant plus de 7 ans d'expérience...",
+    "skills": ["Gestion de projets", "Coordination de livraison", "Contrôle des coûts", "Négociation de contrats", "Conformité (RBQ)", "Relations investisseurs", "Gestion d'équipes", "Développement des affaires"]
+  },
+  "en": {
+    "title_main": "Director of Residential Real Estate Projects",
+    "title_sub": "Multi-Residential Portfolio Management  ·  Delivery & Operational Performance",
+    "summary": "Operational leader in residential real estate project management with over 7 years of experience..."
+  },
+  "cover_letter": {
+    "date": "Le 2 avril 2026",
+    "recipient": {
+      "name": "[Nom du/de la destinataire]",
+      "title": "[Titre]",
+      "company": "[Nom de l'entreprise]",
+      "address": "[Adresse]"
+    },
+    "subject": "Candidature au poste de [Titre du poste]"
+  }
+}
